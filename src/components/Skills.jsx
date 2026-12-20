@@ -1,40 +1,60 @@
-import Heading from "./UI/Heading";
+import { useState } from "react";
+import { ChevronDown } from "lucide-react";
+import {
+  SiReact,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiMongodb,
+  SiPostgresql,
+  SiPrisma,
+} from "react-icons/si";
+import { skills } from "../portfolio";
+import Terminal from "./Terminal";
 
-const Skills = () => {
-  const skills = [
-    { heading: "HTML", color: "text-orange-600" },
-    { heading: "CSS", color: "text-blue-600" },
-    { heading: "JavaScript", color: "text-yellow-600" },
-    { heading: "React", color: "text-cyan-500" },
-    { heading: "Node.js", color: "text-green-600" },
-    { heading: "MongoDB", color: "text-green-700" },
-    { heading: "Express.js", color: "text-gray-700" },
-    { heading: "Tailwind CSS", color: "text-teal-500" },
-    { heading: "Git & Github", color: "text-gray-800" },
-    { heading: "Ant Design", color: "text-blue-500" },
-  ];
+const highlights = [
+  ["React.js", SiReact, "#50c9ed"],
+  ["Next.js", SiNextdotjs],
+  ["Node.js", SiNodedotjs, "#72bd55"],
+  ["MongoDB", SiMongodb, "#4ab75a"],
+  ["PostgreSQL", SiPostgresql, "#508bc1"],
+  ["Prisma ORM", SiPrisma],
+];
+
+export default function Skills({ toggleTheme }) {
+  const [expanded, setExpanded] = useState(false);
 
   return (
-    <div >
-      <Heading text={"Skills"} />
-      <div className="flex flex-wrap justify-center gap-4">
-        {skills.map((skill, idx) => (
-          <div
-            key={idx}
-            className={`
-              bg-white rounded-full shadow-sm border 
-              px-5 py-2 flex items-center justify-center
-              text-sm font-medium text-gray-700 whitespace-nowrap
-              hover:scale-105 border-gray-100
-              transition-all duration-300 ease-in-out cursor-pointer
-              ${skill.color}
-            `}>
-            {skill.heading}
+    <section className="skills" id="skills" aria-label="Tech stack">
+      <div className="stack">
+        <h2>Tech stack</h2>
+        <ul>
+          {highlights.map((item) => {
+            const [name, Icon, color] = item;
+            return (
+              <li key={name}>
+                <Icon size={24} color={color} aria-hidden="true" />
+                {name}
+              </li>
+            );
+          })}
+        </ul>
+        <button
+          aria-expanded={expanded}
+          aria-controls="skill-groups"
+          onClick={() => setExpanded(!expanded)}
+        >
+          {expanded ? "Show less" : "All skills"} <ChevronDown size={16} />
+        </button>
+      </div>
+      <Terminal toggleTheme={toggleTheme} />
+      <dl id="skill-groups" hidden={!expanded}>
+        {Object.entries(skills).map(([group, items]) => (
+          <div key={group}>
+            <dt>{group}</dt>
+            <dd>{items.join(" · ")}</dd>
           </div>
         ))}
-      </div>
-    </div>
+      </dl>
+    </section>
   );
-};
-
-export default Skills;
+}

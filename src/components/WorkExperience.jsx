@@ -1,25 +1,46 @@
-import Heading from "./UI/Heading";
-import List from "./UI/List";
-const WorkExperience = () => {
-  const experiences = [
-    {
-      heading: "AICAN",
-      subHeading: "Intern",
-      extraInfo: "Feb 2024 - July 2024",
-    },
-    {
-      heading: "AICAN",
-      subHeading: "Software Developer",
-      extraInfo: "Aug 2025 - Present",
-    },
-  ];
+import { BriefcaseBusiness, GraduationCap, Download } from "lucide-react";
+import { education, experience, resume } from "../portfolio";
 
+export default function WorkExperience() {
   return (
-    <div>
-      <Heading text={"Work Experience"} />
-      <List list={experiences} />
-    </div>
+    <section className="section" id="experience">
+      <div className="project-title">
+        <h2>
+          <BriefcaseBusiness />
+          Experience
+        </h2>
+        <a href={resume} download>
+          <Download size={16} /> Résumé (PDF)
+        </a>
+      </div>
+      {experience.map((job) => (
+        <article className="job" key={job.role}>
+          <div>
+            <h3>
+              {job.role} <span>at {job.company}</span>
+            </h3>
+            <p>{job.dates}</p>
+          </div>
+          <ul>
+            {job.highlights.map((highlight) => (
+              <li key={highlight}>{highlight}</li>
+            ))}
+          </ul>
+        </article>
+      ))}
+      <section className="section" id="education">
+        <h2>
+          <GraduationCap />
+          Education
+        </h2>
+        <div className="job">
+          <div>
+            <h3>{education.degree}</h3>
+            <p>{education.dates}</p>
+          </div>
+          <span>{education.school}</span>
+        </div>
+      </section>
+    </section>
   );
-};
-
-export default WorkExperience;
+}

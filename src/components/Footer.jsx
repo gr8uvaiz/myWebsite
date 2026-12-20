@@ -1,10 +1,12 @@
+import { ArrowUp } from "lucide-react";
 
-const Footer = () => {
+export default function Footer() {
   return (
-    <div className="font-thin text-zinc-800 ">
-      © 2025 Mohammad Uvaiz. Made in India
-    </div>
+    <footer className="wrap">
+      <span>© {new Date().getFullYear()} Mohammad Uvaiz · India</span>
+      <a href="#home">
+        Back to top <ArrowUp size={15} />
+      </a>
+    </footer>
   );
-};
-
-export default Footer;
+}
